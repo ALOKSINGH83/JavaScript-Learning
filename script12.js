@@ -1,15 +1,20 @@
-//JSON Accessing
-let jsonRes = '{"fact":"A cat rubs against people not only to be affectionate but also to mark out its territory with scent glands around its face. The tail area and paws also carry the cat\u2019s scent.","length":174}';
+//First API Request
+let url = 'https://catfact.ninja/fact';
 
-let validRes = JSON.parse(jsonRes);
-console.log(validRes);
-
-let obj = {
-    name: "Alok",
-    age: 21,
-    college: "AITD",
-    marks: 72,
-};
-
-let jsonData = JSON.stringify(obj);
-console.log(jsonData);
+fetch(url)
+.then((res) => {
+    return res.json();
+})
+.then((data1) => {
+    console.log("Data 1: ", data1);
+    return fetch(url);
+})
+.then((res) => {
+    return res.json();
+})
+.then((data2) => {
+    console.log("Data 2: ", data2);
+})
+.catch((err) => {
+    console.log("ERROR: ",err);
+});
