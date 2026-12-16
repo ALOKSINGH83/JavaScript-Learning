@@ -1,19 +1,20 @@
+//Dog API using axios
 let btn = document.querySelector('button');
-let p = document.querySelector('#result');
 
 btn.addEventListener("click", async () => {
-    let facts = await getFacts();
-    p.innerText = facts;
+    let img = document.querySelector('img');
+    let image = await getImage();
+    img.setAttribute("src", image);
 })
 
-let url = 'https://catfact.ninja/fact';
+let url = 'https://dog.ceo/api/breeds/image/random';
 
-async function getFacts() {
+async function getImage() {
     try {
         let res = await axios.get(url);
-        return res.data.fact;
+        return res.data.message;
     } catch(e) {
         console.log("ERROR - ",e);
-        return "No fact found";
+        return "No image found";
     }
 };
