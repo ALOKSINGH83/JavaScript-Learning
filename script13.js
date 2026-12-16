@@ -1,20 +1,12 @@
-//Dog API using axios
-let btn = document.querySelector('button');
+//Passing headers using axios request
+const url = 'https://catfact.ninja/fact'
 
-btn.addEventListener("click", async () => {
-    let img = document.querySelector('img');
-    let image = await getImage();
-    img.setAttribute("src", image);
-})
-
-let url = 'https://dog.ceo/api/breeds/image/random';
-
-async function getImage() {
+async function getFacts() {
     try {
-        let res = await axios.get(url);
-        return res.data.message;
-    } catch(e) {
-        console.log("ERROR - ",e);
-        return "No image found";
+        const config = { header: {Accept: "application/json"}};
+        let res = await axios.get(url, config);
+        console.log(res.data);
+    } catch(err) {
+        console.log("ERROR - ", err);
     }
 };
